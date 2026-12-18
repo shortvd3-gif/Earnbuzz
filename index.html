@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>Earn Buzz</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #0b1220;
+    color: #fff;
+}
+
+.app {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    padding-bottom: 85px;
+    background: #0b1220;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 20px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.logo span {
+    color: #00e6a0;
+}
+
+.notification {
+    background: #1b2940;
+    border: none;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+.container {
+    padding: 0 18px;
+}
+
+.welcome {
+    margin: 12px 0 22px;
+}
+
+.welcome p {
+    color: #8c9bb2;
+    font-size: 13px;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin-top: 6px;
+}
+
+.balance-card {
+    background: linear-gradient(135deg,#00d69a,#087d83);
+    padding: 23px;
+    border-radius: 23px;
+    box-shadow: 0 12px 35px #00d69a20;
+    margin-bottom: 25px;
+}
+
+.balance-card p {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.balance {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.balance small {
+    font-size: 15px;
+}
+
+.balance-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: .85;
+}
+
+.section-title {
+    font-size: 19px;
+    margin: 25px 0 14px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-card {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 17px;
+}
+
+.stat-card p {
+    color: #91a1b8;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 24px;
+    margin-top: 9px;
+}
+
+.task {
+    background: #17243a;
+    border: 1px solid #263750;
+    padding: 17px;
+    border-radius: 17px;
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.task-icon {
+    width: 48px;
+    height: 48px;
+    background: #263750;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-info h3 {
+    font-size: 15px;
+}
+
+.task-info p {
+    font-size: 12px;
+    color: #91a1b8;
+    margin-top: 5px;
+}
+
+.reward {
+    color: #00e6a0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+button {
+    cursor: pointer;
+}
+
+.action-btn {
+    border: none;
+    background: #00d69a;
+    color: #071b19;
+    font-weight: 800;
+    padding: 11px 17px;
+    border-radius: 11px;
+    margin-top: 12px;
+}
+
+.action-btn:active {
+    transform: scale(.97);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.wallet-card {
+    background: #17243a;
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.wallet-card h2 {
+    margin: 12px 0;
+}
+
+.input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    background: #0b1220;
+    border: 1px solid #30415b;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.note {
+    color: #91a1b8;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: space-around;
+    background: #121e32;
+    border-top: 1px solid #263750;
+    padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+    z-index: 10;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #8191aa;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+nav button span {
+    font-size: 21px;
+}
+
+nav button.active {
+    color: #00e6a0;
+}
+
+.profile-icon {
+    width: 65px;
+    height: 65px;
+    background: #00d69a;
+    color: #071b19;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #263750;
+    font-size: 14px;
+}
+
+.history-item span:last-child {
+    color: #00e6a0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">⚡ Earn<span>Buzz</span></div>
+    <button class="notification" onclick="alert('No new notifications')">♧</button>
+</header>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+<section class="page active" id="home">
+
+    <div class="welcome">
+        <p>WELCOME BACK</p>
+        <h2>Hello, Buzz Member 👋</h2>
+    </div>
+
+    <div class="balance-card">
+        <p>YOUR DEMO BALANCE</p>
+        <div class="balance">
+            <span id="coins">0</span> <small>🪙 Coins</small>
+        </div>
+        <div class="balance-footer">
+            <span>Keep earning every day!</span>
+            <span>Earn Buzz</span>
+        </div>
+    </div>
+
+    <h3 class="section-title">Your Overview</h3>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Total Earned</p>
+            <h2 id="totalEarned">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Tasks Completed</p>
+            <h2 id="taskCount">0</h2>
+        </div>
+    </div>
+
+    <h3 class="section-title">Earn More Coins</h3>
+
+    <div class="task">
+        <div class="task-icon">🎁</div>
+        <div class="task-info">
+            <h3>Daily Bonus</h3>
+            <p>Collect your daily reward</p>
+            <div class="reward">+10 Coins</div>
+        </div>
+        <button class="action-btn" onclick="dailyBonus()">Claim</button>
+    </div>
+
+    <div class="task">
+        <div class="task-icon">📺</div>
+        <div class="task-info">
+            <h3>Watch Advertisement</h3>
+            <p>Ad feature coming soon</p>
+            <div class="reward">Ad network required</div>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-icon">👥</div>
+        <div class="task-info">
+            <h3>Invite Friends</h3>
+            <p>Referral system coming soon</p>
+            <div class="reward">Coming soon</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- WALLET PAGE -->
+<section class="page" id="wallet">
+
+    <h2 class="section-title">My Wallet 💰</h2>
+
+    <div class="balance-card">
+        <p>AVAILABLE DEMO COINS</p>
+        <div class="balance">
+            <span id="walletCoins">0</span> 🪙
+        </div>
+        <p>Demo balance only</p>
+    </div>
+
+    <div class="wallet-card">
+        <h3>Withdraw</h3>
+        <p class="note">Real withdrawals are not available yet.</p>
+
+        <input class="input" type="number" placeholder="Enter coin amount" id="withdrawAmount">
+
+        <select class="input" id="paymentMethod">
+            <option value="">Select Payment Method</option>
+            <option>bKash</option>
+            <option>Nagad</option>
+            <option>Rocket</option>
+        </select>
+
+        <input class="input" type="text" placeholder="Your payment number">
+
+        <button class="action-btn" style="width:100%" onclick="withdrawDemo()">
+            Request Withdrawal
+        </button>
+    </div>
+
+    <div class="wallet-card">
+        <h3>Transaction History</h3>
+        <div id="history">
+            <p class="note">No transactions yet.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- TASK PAGE -->
+<section class="page" id="tasks">
+
+    <h2 class="section-title">Task Center 🎯</h2>
+
+    <div class="task">
+        <div class="task-icon">🎁</div>
+        <div class="task-info">
+            <h3>Daily Check-in</h3>
+            <p>Collect daily demo coins</p>
+            <div class="reward">+10 Coins</div>
+        </div>
+        <button class="action-btn" onclick="dailyBonus()">Claim</button>
+    </div>
+
+    <div class="task">
+        <div class="task-icon">📺</div>
+        <div class="task-info">
+            <h3>Watch Ads</h3>
+            <p>Advertisement integration pending</p>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-icon">👥</div>
+        <div class="task-info">
+            <h3>Invite Friends</h3>
+            <p>Referral integration pending</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- PROFILE PAGE -->
+<section class="page" id="profile">
+
+    <h2 class="section-title">My Profile</h2>
+
+    <div class="wallet-card">
+        <div class="profile-icon">B</div>
+        <h2>Buzz Member</h2>
+        <p class="note">Welcome to Earn Buzz!</p>
+    </div>
+
+    <div class="wallet-card">
+        <h3>Account Information</h3>
+        <div class="history-item">
+            <span>Account Type</span>
+            <span>Demo</span>
+        </div>
+        <div class="history-item">
+            <span>App Version</span>
+            <span>1.0.0</span>
+        </div>
+        <div class="history-item">
+            <span>Support</span>
+            <span>Coming soon</span>
+        </div>
+    </div>
+
+</section>
+
+</div>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">
+        <span>⌂</span>Home
+    </button>
+
+    <button onclick="showPage('tasks',this)">
+        <span>▣</span>Tasks
+    </button>
+
+    <button onclick="showPage('wallet',this)">
+        <span>◈</span>Wallet
+    </button>
+
+    <button onclick="showPage('profile',this)">
+        <span>♙</span>Profile
+    </button>
+</nav>
+
+</div>
+
+<script>
+
+let coins = Number(localStorage.getItem("eb_coins")) || 0;
+let totalEarned = Number(localStorage.getItem("eb_total")) || 0;
+let taskCount = Number(localStorage.getItem("eb_tasks")) || 0;
+
+function updateUI() {
+    document.getElementById("coins").innerText = coins;
+    document.getElementById("walletCoins").innerText = coins;
+    document.getElementById("totalEarned").innerText = totalEarned;
+    document.getElementById("taskCount").innerText = taskCount;
+
+    localStorage.setItem("eb_coins", coins);
+    localStorage.setItem("eb_total", totalEarned);
+    localStorage.setItem("eb_tasks", taskCount);
+}
+
+function dailyBonus() {
+    let today = new Date().toDateString();
+    let lastClaim = localStorage.getItem("eb_last_claim");
+
+    if (lastClaim === today) {
+        alert("You have already collected today's bonus!");
+        return;
+    }
+
+    coins += 10;
+    totalEarned += 10;
+    taskCount++;
+
+    localStorage.setItem("eb_last_claim", today);
+
+    updateUI();
+    addHistory("Daily Bonus", "+10 Coins");
+
+    alert("Congratulations! 10 demo coins added!");
+}
+
+function addHistory(name, amount) {
+    let history = document.getElementById("history");
+
+    if (history.innerText.includes("No transactions yet")) {
+        history.innerHTML = "";
+    }
+
+    let item = document.createElement("div");
+    item.className = "history-item";
+
+    let title = document.createElement("span");
+    title.textContent = name;
+
+    let value = document.createElement("span");
+    value.textContent = amount;
+
+    item.appendChild(title);
+    item.appendChild(value);
+    history.prepend(item);
+}
+
+function withdrawDemo() {
+    alert("Withdrawal is not available in this demo app.");
+}
+
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+updateUI();
+
+</script>
+
+</body>
+  </html>
