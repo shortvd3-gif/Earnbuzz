@@ -1,575 +1,437 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-<title>Earn Buzz</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earn Buzz</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-body {
-    background: #0b1220;
-    color: #fff;
-}
+    body {
+      background: #071426;
+      color: white;
+      min-height: 100vh;
+    }
 
-.app {
-    max-width: 480px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 85px;
-    background: #0b1220;
-}
+    header {
+      background: #10233d;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #1d3b5d;
+    }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 20px;
-}
+    header h1 {
+      color: #20e59a;
+      font-size: 27px;
+    }
 
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    color: #fff;
-}
+    header p {
+      color: #a9bfd4;
+      margin-top: 5px;
+    }
 
-.logo span {
-    color: #00e6a0;
-}
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 18px;
+      padding-bottom: 90px;
+    }
 
-.notification {
-    background: #1b2940;
-    border: none;
-    color: white;
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    font-size: 20px;
-}
+    .card {
+      background: #10233d;
+      border: 1px solid #1d3b5d;
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
 
-.container {
-    padding: 0 18px;
-}
+    h2 {
+      color: #20e59a;
+      margin-bottom: 15px;
+      font-size: 21px;
+    }
 
-.welcome {
-    margin: 12px 0 22px;
-}
+    input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border: 1px solid #34516e;
+      border-radius: 9px;
+      background: #071426;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
 
-.welcome p {
-    color: #8c9bb2;
-    font-size: 13px;
-}
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 9px;
+      background: #20e59a;
+      color: #071426;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-.welcome h2 {
-    font-size: 23px;
-    margin-top: 6px;
-}
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
-.balance-card {
-    background: linear-gradient(135deg,#00d69a,#087d83);
-    padding: 23px;
-    border-radius: 23px;
-    box-shadow: 0 12px 35px #00d69a20;
-    margin-bottom: 25px;
-}
+    .secondary {
+      background: #24415e;
+      color: white;
+    }
 
-.balance-card p {
-    font-size: 13px;
-    opacity: .85;
-}
+    .danger {
+      background: #e74c3c;
+      color: white;
+    }
 
-.balance {
-    font-size: 38px;
-    font-weight: 800;
-    margin: 12px 0;
-}
+    .hidden {
+      display: none !important;
+    }
 
-.balance small {
-    font-size: 15px;
-}
+    .balance {
+      font-size: 32px;
+      font-weight: bold;
+      color: #20e59a;
+      margin: 10px 0;
+    }
 
-.balance-footer {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    opacity: .85;
-}
+    .muted {
+      color: #a9bfd4;
+      line-height: 1.6;
+      font-size: 14px;
+    }
 
-.section-title {
-    font-size: 19px;
-    margin: 25px 0 14px;
-}
+    .status {
+      padding: 12px;
+      border-radius: 9px;
+      margin: 12px 0;
+      background: #183553;
+      color: #20e59a;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
 
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
+    .tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      background: #10233d;
+      border-top: 1px solid #1d3b5d;
+      padding: 10px 3px;
+      z-index: 10;
+    }
 
-.stat-card {
-    background: #17243a;
-    padding: 18px;
-    border-radius: 17px;
-}
+    .tabs button {
+      background: transparent;
+      color: #a9bfd4;
+      font-size: 12px;
+      padding: 9px 3px;
+      margin: 0 2px;
+    }
 
-.stat-card p {
-    color: #91a1b8;
-    font-size: 12px;
-}
+    .tabs button.active {
+      color: #20e59a;
+    }
 
-.stat-card h2 {
-    font-size: 24px;
-    margin-top: 9px;
-}
+    .page {
+      display: none;
+    }
 
-.task {
-    background: #17243a;
-    border: 1px solid #263750;
-    padding: 17px;
-    border-radius: 17px;
-    margin-bottom: 13px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
+    .page.active {
+      display: block;
+    }
 
-.task-icon {
-    width: 48px;
-    height: 48px;
-    background: #263750;
-    border-radius: 14px;
-    display: grid;
-    place-items: center;
-    font-size: 24px;
-}
+    .link {
+      color: #20e59a;
+      text-align: center;
+      margin-top: 15px;
+      cursor: pointer;
+      font-size: 14px;
+    }
 
-.task-info {
-    flex: 1;
-}
+    .task {
+      background: #183553;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+    }
 
-.task-info h3 {
-    font-size: 15px;
-}
+    .task h3 {
+      margin-bottom: 7px;
+    }
 
-.task-info p {
-    font-size: 12px;
-    color: #91a1b8;
-    margin-top: 5px;
-}
-
-.reward {
-    color: #00e6a0;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-button {
-    cursor: pointer;
-}
-
-.action-btn {
-    border: none;
-    background: #00d69a;
-    color: #071b19;
-    font-weight: 800;
-    padding: 11px 17px;
-    border-radius: 11px;
-    margin-top: 12px;
-}
-
-.action-btn:active {
-    transform: scale(.97);
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-.wallet-card {
-    background: #17243a;
-    padding: 22px;
-    border-radius: 18px;
-    margin-bottom: 15px;
-}
-
-.wallet-card h2 {
-    margin: 12px 0;
-}
-
-.input {
-    width: 100%;
-    padding: 14px;
-    margin: 9px 0;
-    background: #0b1220;
-    border: 1px solid #30415b;
-    border-radius: 10px;
-    color: white;
-    outline: none;
-}
-
-.note {
-    color: #91a1b8;
-    font-size: 12px;
-    line-height: 1.6;
-    margin-top: 12px;
-}
-
-nav {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 480px;
-    display: flex;
-    justify-content: space-around;
-    background: #121e32;
-    border-top: 1px solid #263750;
-    padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
-    z-index: 10;
-}
-
-nav button {
-    background: none;
-    border: none;
-    color: #8191aa;
-    font-size: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    align-items: center;
-}
-
-nav button span {
-    font-size: 21px;
-}
-
-nav button.active {
-    color: #00e6a0;
-}
-
-.profile-icon {
-    width: 65px;
-    height: 65px;
-    background: #00d69a;
-    color: #071b19;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 28px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.history-item {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid #263750;
-    font-size: 14px;
-}
-
-.history-item span:last-child {
-    color: #00e6a0;
-}
-
-</style>
+    .small {
+      font-size: 12px;
+      color: #a9bfd4;
+      margin-top: 10px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="app">
-
 <header>
-    <div class="logo">⚡ Earn<span>Buzz</span></div>
-    <button class="notification" onclick="alert('No new notifications')">♧</button>
+  <h1>🐝 Earn Buzz</h1>
+  <p>Earn • Complete Tasks • Grow</p>
 </header>
 
 <div class="container">
 
-<!-- HOME PAGE -->
-<section class="page active" id="home">
+  <!-- AUTH SECTION -->
+  <section id="authSection">
 
-    <div class="welcome">
-        <p>WELCOME BACK</p>
-        <h2>Hello, Buzz Member 👋</h2>
+    <div class="card" id="loginBox">
+      <h2>Login</h2>
+
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Email Address"
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Password"
+      >
+
+      <button id="loginBtn" onclick="loginUser()">
+        Login
+      </button>
+
+      <p class="link" onclick="showSignup()">
+        নতুন অ্যাকাউন্ট খুলুন
+      </p>
     </div>
 
-    <div class="balance-card">
-        <p>YOUR DEMO BALANCE</p>
-        <div class="balance">
-            <span id="coins">0</span> <small>🪙 Coins</small>
-        </div>
-        <div class="balance-footer">
-            <span>Keep earning every day!</span>
-            <span>Earn Buzz</span>
-        </div>
+    <div class="card hidden" id="signupBox">
+      <h2>Create Account</h2>
+
+      <input
+        type="text"
+        id="signupName"
+        placeholder="Your Name"
+      >
+
+      <input
+        type="email"
+        id="signupEmail"
+        placeholder="Email Address"
+      >
+
+      <input
+        type="password"
+        id="signupPassword"
+        placeholder="Password (কমপক্ষে ৬ অক্ষর)"
+      >
+
+      <button id="signupBtn" onclick="registerUser()">
+        Sign Up
+      </button>
+
+      <p class="link" onclick="showLogin()">
+        আগে থেকেই অ্যাকাউন্ট আছে? Login করুন
+      </p>
     </div>
 
-    <h3 class="section-title">Your Overview</h3>
+    <div id="authMessage" class="status hidden"></div>
 
-    <div class="stats">
-        <div class="stat-card">
-            <p>Total Earned</p>
-            <h2 id="totalEarned">0</h2>
-        </div>
+  </section>
 
-        <div class="stat-card">
-            <p>Tasks Completed</p>
-            <h2 id="taskCount">0</h2>
+
+  <!-- APP SECTION -->
+  <section id="appSection" class="hidden">
+
+    <!-- HOME -->
+    <div id="homePage" class="page active">
+
+      <div class="card">
+        <h2>Welcome to Earn Buzz 🐝</h2>
+        <p class="muted">
+          স্বাগতম! তোমার অ্যাকাউন্ট সফলভাবে Login হয়েছে।
+        </p>
+
+        <div class="balance">0 Coins</div>
+
+        <p class="muted">
+          বর্তমান ব্যালেন্স: 0 (Demo)
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Account Status</h2>
+        <p id="homeUserEmail" class="muted"></p>
+        <div id="accountStatus" class="status">
+          Account connected
         </div>
+      </div>
+
+      <div class="card">
+        <h2>Notice</h2>
+        <p class="muted">
+          Earn Buzz এখনো পরীক্ষামূলক অবস্থায় আছে।
+          কোনো Coins বা টাকা বাস্তবে আয় বা উত্তোলন করা যাচ্ছে না।
+        </p>
+      </div>
+
     </div>
 
-    <h3 class="section-title">Earn More Coins</h3>
 
-    <div class="task">
-        <div class="task-icon">🎁</div>
-        <div class="task-info">
-            <h3>Daily Bonus</h3>
-            <p>Collect your daily reward</p>
-            <div class="reward">+10 Coins</div>
+    <!-- TASKS -->
+    <div id="tasksPage" class="page">
+
+      <div class="card">
+        <h2>Available Tasks</h2>
+
+        <div class="task">
+          <h3>Daily Task</h3>
+          <p class="muted">
+            Daily task system coming soon.
+          </p>
+          <button disabled>Coming Soon</button>
         </div>
-        <button class="action-btn" onclick="dailyBonus()">Claim</button>
+
+        <div class="task">
+          <h3>Watch Ads</h3>
+          <p class="muted">
+            Rewarded ads system এখনো সংযুক্ত করা হয়নি।
+          </p>
+          <button disabled>Coming Soon</button>
+        </div>
+
+        <div class="task">
+          <h3>Referral Task</h3>
+          <p class="muted">
+            Referral reward system coming soon.
+          </p>
+          <button disabled>Coming Soon</button>
+        </div>
+
+      </div>
+
     </div>
 
-    <div class="task">
-        <div class="task-icon">📺</div>
-        <div class="task-info">
-            <h3>Watch Advertisement</h3>
-            <p>Ad feature coming soon</p>
-            <div class="reward">Ad network required</div>
-        </div>
-    </div>
 
-    <div class="task">
-        <div class="task-icon">👥</div>
-        <div class="task-info">
-            <h3>Invite Friends</h3>
-            <p>Referral system coming soon</p>
-            <div class="reward">Coming soon</div>
-        </div>
-    </div>
+    <!-- WALLET -->
+    <div id="walletPage" class="page">
 
-</section>
+      <div class="card">
+        <h2>My Wallet</h2>
 
-<!-- WALLET PAGE -->
-<section class="page" id="wallet">
+        <div class="balance">0 Coins</div>
 
-    <h2 class="section-title">My Wallet 💰</h2>
+        <p class="muted">
+          Wallet balance: Demo only
+        </p>
 
-    <div class="balance-card">
-        <p>AVAILABLE DEMO COINS</p>
-        <div class="balance">
-            <span id="walletCoins">0</span> 🪙
-        </div>
-        <p>Demo balance only</p>
-    </div>
-
-    <div class="wallet-card">
-        <h3>Withdraw</h3>
-        <p class="note">Real withdrawals are not available yet.</p>
-
-        <input class="input" type="number" placeholder="Enter coin amount" id="withdrawAmount">
-
-        <select class="input" id="paymentMethod">
-            <option value="">Select Payment Method</option>
-            <option>bKash</option>
-            <option>Nagad</option>
-            <option>Rocket</option>
-        </select>
-
-        <input class="input" type="text" placeholder="Your payment number">
-
-        <button class="action-btn" style="width:100%" onclick="withdrawDemo()">
-            Request Withdrawal
+        <button disabled>
+          Withdraw
         </button>
+
+        <p class="small">
+          Withdrawal system এখনো চালু হয়নি।
+        </p>
+      </div>
+
     </div>
 
-    <div class="wallet-card">
-        <h3>Transaction History</h3>
-        <div id="history">
-            <p class="note">No transactions yet.</p>
-        </div>
+
+    <!-- PROFILE -->
+    <div id="profilePage" class="page">
+
+      <div class="card">
+        <h2>My Profile</h2>
+
+        <p class="muted">Name:</p>
+        <p id="profileName">Loading...</p>
+
+        <br>
+
+        <p class="muted">Email:</p>
+        <p id="profileEmail">Loading...</p>
+
+        <br>
+
+        <p class="muted">User ID:</p>
+        <p id="profileUid" style="overflow-wrap:anywhere;">
+          Loading...
+        </p>
+
+        <button class="danger" onclick="logoutUser()">
+          Logout
+        </button>
+      </div>
+
     </div>
 
-</section>
-
-<!-- TASK PAGE -->
-<section class="page" id="tasks">
-
-    <h2 class="section-title">Task Center 🎯</h2>
-
-    <div class="task">
-        <div class="task-icon">🎁</div>
-        <div class="task-info">
-            <h3>Daily Check-in</h3>
-            <p>Collect daily demo coins</p>
-            <div class="reward">+10 Coins</div>
-        </div>
-        <button class="action-btn" onclick="dailyBonus()">Claim</button>
-    </div>
-
-    <div class="task">
-        <div class="task-icon">📺</div>
-        <div class="task-info">
-            <h3>Watch Ads</h3>
-            <p>Advertisement integration pending</p>
-        </div>
-    </div>
-
-    <div class="task">
-        <div class="task-icon">👥</div>
-        <div class="task-info">
-            <h3>Invite Friends</h3>
-            <p>Referral integration pending</p>
-        </div>
-    </div>
-
-</section>
-
-<!-- PROFILE PAGE -->
-<section class="page" id="profile">
-
-    <h2 class="section-title">My Profile</h2>
-
-    <div class="wallet-card">
-        <div class="profile-icon">B</div>
-        <h2>Buzz Member</h2>
-        <p class="note">Welcome to Earn Buzz!</p>
-    </div>
-
-    <div class="wallet-card">
-        <h3>Account Information</h3>
-        <div class="history-item">
-            <span>Account Type</span>
-            <span>Demo</span>
-        </div>
-        <div class="history-item">
-            <span>App Version</span>
-            <span>1.0.0</span>
-        </div>
-        <div class="history-item">
-            <span>Support</span>
-            <span>Coming soon</span>
-        </div>
-    </div>
-
-</section>
+  </section>
 
 </div>
 
-<nav>
-    <button class="active" onclick="showPage('home',this)">
-        <span>⌂</span>Home
-    </button>
 
-    <button onclick="showPage('tasks',this)">
-        <span>▣</span>Tasks
-    </button>
+<!-- BOTTOM NAVIGATION -->
+<nav class="tabs hidden" id="bottomNav">
 
-    <button onclick="showPage('wallet',this)">
-        <span>◈</span>Wallet
-    </button>
+  <button class="active" onclick="showPage('homePage', this)">
+    🏠<br>Home
+  </button>
 
-    <button onclick="showPage('profile',this)">
-        <span>♙</span>Profile
-    </button>
+  <button onclick="showPage('tasksPage', this)">
+    📋<br>Tasks
+  </button>
+
+  <button onclick="showPage('walletPage', this)">
+    💰<br>Wallet
+  </button>
+
+  <button onclick="showPage('profilePage', this)">
+    👤<br>Profile
+  </button>
+
 </nav>
 
-</div>
 
-<script>
+<!-- FIREBASE -->
+<script type="module">
 
-let coins = Number(localStorage.getItem("eb_coins")) || 0;
-let totalEarned = Number(localStorage.getItem("eb_total")) || 0;
-let taskCount = Number(localStorage.getItem("eb_tasks")) || 0;
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-function updateUI() {
-    document.getElementById("coins").innerText = coins;
-    document.getElementById("walletCoins").innerText = coins;
-    document.getElementById("totalEarned").innerText = totalEarned;
-    document.getElementById("taskCount").innerText = taskCount;
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-    localStorage.setItem("eb_coins", coins);
-    localStorage.setItem("eb_total", totalEarned);
-    localStorage.setItem("eb_tasks", taskCount);
-}
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-function dailyBonus() {
-    let today = new Date().toDateString();
-    let lastClaim = localStorage.getItem("eb_last_claim");
 
-    if (lastClaim === today) {
-        alert("You have already collected today's bonus!");
-        return;
-    }
+  // YOUR FIREBASE CONFIG
 
-    coins += 10;
-    totalEarned += 10;
-    taskCount++;
-
-    localStorage.setItem("eb_last_claim", today);
-
-    updateUI();
-    addHistory("Daily Bonus", "+10 Coins");
-
-    alert("Congratulations! 10 demo coins added!");
-}
-
-function addHistory(name, amount) {
-    let history = document.getElementById("history");
-
-    if (history.innerText.includes("No transactions yet")) {
-        history.innerHTML = "";
-    }
-
-    let item = document.createElement("div");
-    item.className = "history-item";
-
-    let title = document.createElement("span");
-    title.textContent = name;
-
-    let value = document.createElement("span");
-    value.textContent = amount;
-
-    item.appendChild(title);
-    item.appendChild(value);
-    history.prepend(item);
-}
-
-function withdrawDemo() {
-    alert("Withdrawal is not available in this demo app.");
-}
-
-function showPage(page, button) {
-    document.querySelectorAll(".page").forEach(function(section) {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    document.querySelectorAll("nav button").forEach(function(btn) {
-        btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-}
-
-updateUI();
-
-</script>
-const firebaseConfig = {
+  const firebaseConfig = {
     apiKey: "AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
     authDomain: "earnhub-523eb.firebaseapp.com",
     databaseURL: "https://earnhub-523eb-default-rtdb.firebaseio.com",
@@ -580,9 +442,213 @@ const firebaseConfig = {
     measurementId: "G-2EKN0K259F"
   };
 
-  // Initialize Firebase
+
   const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+
+  // SHOW MESSAGE
+
+  function message(text) {
+    const box = document.getElementById("authMessage");
+    box.textContent = text;
+    box.classList.remove("hidden");
+  }
+
+
+  // SHOW LOGIN
+
+  window.showLogin = function() {
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("signupBox").classList.add("hidden");
+    document.getElementById("authMessage").classList.add("hidden");
+  };
+
+
+  // SHOW SIGNUP
+
+  window.showSignup = function() {
+    document.getElementById("signupBox").classList.remove("hidden");
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("authMessage").classList.add("hidden");
+  };
+
+
+  // REGISTER USER
+
+  window.registerUser = async function() {
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (!name || !email || !password) {
+      message("সবগুলো ঘর পূরণ করুন।");
+      return;
+    }
+
+    if (password.length < 6) {
+      message("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+      return;
+    }
+
+    const btn = document.getElementById("signupBtn");
+    btn.disabled = true;
+    btn.textContent = "Creating account...";
+
+    try {
+
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+
+      await setDoc(doc(db, "users", result.user.uid), {
+        name: name,
+        email: email,
+        createdAt: serverTimestamp()
+      });
+
+      message("Account successfully created!");
+
+    } catch (error) {
+
+      message("Error: " + error.message);
+
+    } finally {
+
+      btn.disabled = false;
+      btn.textContent = "Sign Up";
+
+    }
+
+  };
+
+
+  // LOGIN USER
+
+  window.loginUser = async function() {
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+      message("Email এবং Password দিন।");
+      return;
+    }
+
+    const btn = document.getElementById("loginBtn");
+    btn.disabled = true;
+    btn.textContent = "Logging in...";
+
+    try {
+
+      await signInWithEmailAndPassword(auth, email, password);
+
+      message("Login successful!");
+
+    } catch (error) {
+
+      message("Error: " + error.message);
+
+    } finally {
+
+      btn.disabled = false;
+      btn.textContent = "Login";
+
+    }
+
+  };
+
+
+  // LOGOUT USER
+
+  window.logoutUser = async function() {
+
+    try {
+
+      await signOut(auth);
+
+      message("You have logged out.");
+
+    } catch (error) {
+
+      alert(error.message);
+
+    }
+
+  };
+
+
+  // PAGE NAVIGATION
+
+  window.showPage = function(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+  };
+
+
+  // CHECK LOGIN STATUS
+
+  onAuthStateChanged(auth, async (user) => {
+
+    const authSection = document.getElementById("authSection");
+    const appSection = document.getElementById("appSection");
+    const bottomNav = document.getElementById("bottomNav");
+
+    if (user) {
+
+      authSection.classList.add("hidden");
+      appSection.classList.remove("hidden");
+      bottomNav.classList.remove("hidden");
+
+      document.getElementById("homeUserEmail").textContent =
+        user.email || "";
+
+      document.getElementById("profileEmail").textContent =
+        user.email || "";
+
+      document.getElementById("profileUid").textContent =
+        user.uid;
+
+      try {
+
+        const userRef = doc(db, "users", user.uid);
+
+        await setDoc(userRef, {
+          email: user.email || ""
+        }, { merge: true });
+
+      } catch (error) {
+
+        console.error("Profile update error:", error);
+
+      }
+
+    } else {
+
+      authSection.classList.remove("hidden");
+      appSection.classList.add("hidden");
+      bottomNav.classList.add("hidden");
+
+    }
+
+  });
+
 </script>
+
 </body>
-  </html>
+</html>
