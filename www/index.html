@@ -181,6 +181,15 @@
       color: #a9bfd4;
       margin-top: 10px;
     }
+
+    .offer-button {
+      display: block;
+      text-decoration: none;
+    }
+
+    .offer-button button {
+      background: #20e59a;
+    }
   </style>
 </head>
 
@@ -199,17 +208,11 @@
     <div class="card" id="loginBox">
       <h2>Login</h2>
 
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="Email Address"
-      >
+      <input type="email" id="loginEmail"
+        placeholder="Email Address">
 
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Password"
-      >
+      <input type="password" id="loginPassword"
+        placeholder="Password">
 
       <button id="loginBtn" onclick="loginUser()">
         Login
@@ -223,23 +226,14 @@
     <div class="card hidden" id="signupBox">
       <h2>Create Account</h2>
 
-      <input
-        type="text"
-        id="signupName"
-        placeholder="Your Name"
-      >
+      <input type="text" id="signupName"
+        placeholder="Your Name">
 
-      <input
-        type="email"
-        id="signupEmail"
-        placeholder="Email Address"
-      >
+      <input type="email" id="signupEmail"
+        placeholder="Email Address">
 
-      <input
-        type="password"
-        id="signupPassword"
-        placeholder="Password (কমপক্ষে ৬ অক্ষর)"
-      >
+      <input type="password" id="signupPassword"
+        placeholder="Password (কমপক্ষে ৬ অক্ষর)">
 
       <button id="signupBtn" onclick="registerUser()">
         Sign Up
@@ -263,6 +257,7 @@
 
       <div class="card">
         <h2>Welcome to Earn Buzz 🐝</h2>
+
         <p class="muted">
           স্বাগতম! তোমার অ্যাকাউন্ট সফলভাবে Login হয়েছে।
         </p>
@@ -274,9 +269,37 @@
         </p>
       </div>
 
+      <!-- ADSTERRA SPONSORED OFFER -->
+      <div class="card">
+        <h2>Sponsored Offer</h2>
+
+        <p class="muted">
+          Visit our sponsored partner.
+          Offer details will open separately.
+          এটি সম্পূর্ণ ঐচ্ছিক।
+        </p>
+
+        <a
+          class="offer-button"
+          href="https://asiafilm.org/4/323f2e58bc50ff67303d38bc4c82d08c"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button type="button">
+            Visit Sponsored Offer
+          </button>
+        </a>
+
+        <p class="small">
+          Sponsored link by Adsterra.
+        </p>
+      </div>
+
       <div class="card">
         <h2>Account Status</h2>
+
         <p id="homeUserEmail" class="muted"></p>
+
         <div id="accountStatus" class="status">
           Account connected
         </div>
@@ -284,9 +307,9 @@
 
       <div class="card">
         <h2>Notice</h2>
+
         <p class="muted">
-          Earn Buzz এখনো পরীক্ষামূলক অবস্থায় আছে।
-          কোনো Coins বা টাকা বাস্তবে আয় বা উত্তোলন করা যাচ্ছে না।
+          Earn Buzz-এর Coins ও Withdrawal সুবিধা এখনো চালু হয়নি।
         </p>
       </div>
 
@@ -318,7 +341,7 @@
         <div class="task">
           <h3>Referral Task</h3>
           <p class="muted">
-            Referral reward system coming soon.
+            Referral system coming soon.
           </p>
           <button disabled>Coming Soon</button>
         </div>
@@ -388,7 +411,8 @@
 <!-- BOTTOM NAVIGATION -->
 <nav class="tabs hidden" id="bottomNav">
 
-  <button class="active" onclick="showPage('homePage', this)">
+  <button class="active"
+    onclick="showPage('homePage', this)">
     🏠<br>Home
   </button>
 
@@ -429,8 +453,6 @@
   } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 
-  // YOUR FIREBASE CONFIG
-
   const firebaseConfig = {
     apiKey: "AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
     authDomain: "earnhub-523eb.firebaseapp.com",
@@ -448,16 +470,12 @@
   const db = getFirestore(app);
 
 
-  // SHOW MESSAGE
-
   function message(text) {
     const box = document.getElementById("authMessage");
     box.textContent = text;
     box.classList.remove("hidden");
   }
 
-
-  // SHOW LOGIN
 
   window.showLogin = function() {
     document.getElementById("loginBox").classList.remove("hidden");
@@ -466,16 +484,12 @@
   };
 
 
-  // SHOW SIGNUP
-
   window.showSignup = function() {
     document.getElementById("signupBox").classList.remove("hidden");
     document.getElementById("loginBox").classList.add("hidden");
     document.getElementById("authMessage").classList.add("hidden");
   };
 
-
-  // REGISTER USER
 
   window.registerUser = async function() {
 
@@ -527,8 +541,6 @@
   };
 
 
-  // LOGIN USER
-
   window.loginUser = async function() {
 
     const email = document.getElementById("loginEmail").value.trim();
@@ -546,7 +558,6 @@
     try {
 
       await signInWithEmailAndPassword(auth, email, password);
-
       message("Login successful!");
 
     } catch (error) {
@@ -563,14 +574,11 @@
   };
 
 
-  // LOGOUT USER
-
   window.logoutUser = async function() {
 
     try {
 
       await signOut(auth);
-
       message("You have logged out.");
 
     } catch (error) {
@@ -581,8 +589,6 @@
 
   };
 
-
-  // PAGE NAVIGATION
 
   window.showPage = function(pageId, button) {
 
@@ -600,8 +606,6 @@
 
   };
 
-
-  // CHECK LOGIN STATUS
 
   onAuthStateChanged(auth, async (user) => {
 
