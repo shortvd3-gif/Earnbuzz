@@ -1,657 +1,470 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Earn Buzz</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Earn Buzz</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #071426;
-      color: white;
-      min-height: 100vh;
-    }
-
-    header {
-      background: #10233d;
-      padding: 20px;
-      text-align: center;
-      border-bottom: 1px solid #1d3b5d;
-    }
-
-    header h1 {
-      color: #20e59a;
-      font-size: 27px;
-    }
-
-    header p {
-      color: #a9bfd4;
-      margin-top: 5px;
-    }
-
-    .container {
-      max-width: 500px;
-      margin: auto;
-      padding: 18px;
-      padding-bottom: 90px;
-    }
-
-    .card {
-      background: #10233d;
-      border: 1px solid #1d3b5d;
-      border-radius: 15px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    h2 {
-      color: #20e59a;
-      margin-bottom: 15px;
-      font-size: 21px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0;
-      border: 1px solid #34516e;
-      border-radius: 9px;
-      background: #071426;
-      color: white;
-      font-size: 15px;
-      outline: none;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 9px;
-      background: #20e59a;
-      color: #071426;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .secondary {
-      background: #24415e;
-      color: white;
-    }
-
-    .danger {
-      background: #e74c3c;
-      color: white;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .balance {
-      font-size: 32px;
-      font-weight: bold;
-      color: #20e59a;
-      margin: 10px 0;
-    }
-
-    .muted {
-      color: #a9bfd4;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .status {
-      padding: 12px;
-      border-radius: 9px;
-      margin: 12px 0;
-      background: #183553;
-      color: #20e59a;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .tabs {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-around;
-      background: #10233d;
-      border-top: 1px solid #1d3b5d;
-      padding: 10px 3px;
-      z-index: 10;
-    }
-
-    .tabs button {
-      background: transparent;
-      color: #a9bfd4;
-      font-size: 12px;
-      padding: 9px 3px;
-      margin: 0 2px;
-    }
-
-    .tabs button.active {
-      color: #20e59a;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .link {
-      color: #20e59a;
-      text-align: center;
-      margin-top: 15px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .task {
-      background: #183553;
-      border-radius: 10px;
-      padding: 15px;
-      margin: 10px 0;
-    }
-
-    .task h3 {
-      margin-bottom: 7px;
-    }
-
-    .small {
-      font-size: 12px;
-      color: #a9bfd4;
-      margin-top: 10px;
-    }
-
-    .offer-button {
-      display: block;
-      text-decoration: none;
-    }
-
-    .offer-button button {
-      background: #20e59a;
-    }
-  </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+:root{
+  --bg:#071426;--card:#10243d;--card2:#152e49;
+  --green:#20e59a;--cyan:#55d9e8;--muted:#a9bfd4;
+  --border:#24415e;--white:#fff;
+}
+body{
+  background:radial-gradient(circle at top right,#153e50 0,transparent 35%),var(--bg);
+  color:var(--white);min-height:100vh;
+}
+button{cursor:pointer;font-weight:bold}
+.hidden{display:none!important}
+.container{max-width:500px;margin:auto;padding:18px 16px 100px}
+header{
+  padding:23px 18px 19px;
+  background:linear-gradient(120deg,#102b43,#123d46);
+  border-bottom:1px solid #24566a;
+}
+.header-inner{
+  max-width:500px;margin:auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:46px;height:46px;border-radius:16px;
+  display:grid;place-items:center;font-size:25px;
+  color:#071426;background:linear-gradient(135deg,var(--green),var(--cyan));
+  box-shadow:0 5px 22px #20e59a44;
+}
+.brand h1{font-size:23px;letter-spacing:.3px}
+.brand h1 span{color:var(--green)}
+.brand p{font-size:11px;color:var(--muted);margin-top:4px}
+.header-badge{
+  border:1px solid #20e59a66;color:var(--green);
+  border-radius:30px;padding:7px 10px;font-size:10px;
+}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  padding:23px 19px;border-radius:23px;margin:5px 0 17px;
+  background:linear-gradient(135deg,#155b58,#147d71 55%,#174a70);
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 30px #0004;
+}
+.hero:after{
+  content:"🐝";position:absolute;right:12px;top:22px;
+  font-size:65px;opacity:.22;transform:rotate(-15deg);
+}
+.eyebrow{font-size:10px;color:#a9ffe0;letter-spacing:2px;font-weight:bold}
+.hero h2{font-size:23px;margin:11px 0 7px;color:white}
+.hero p{font-size:12px;color:#d4fff0;line-height:1.6;max-width:78%}
+.balance-card{
+  border:1px solid #ffffff20;border-radius:22px;padding:20px;
+  background:linear-gradient(130deg,#493b9b,#3155a1 60%,#147c85);
+  box-shadow:0 12px 28px #0004;margin-bottom:16px;
+  position:relative;overflow:hidden;
+}
+.balance-card:after{
+  content:"✦";position:absolute;right:22px;top:20px;
+  font-size:75px;color:#ffffff15;
+}
+.balance-top{display:flex;justify-content:space-between;align-items:center}
+.balance-top span:first-child{font-size:13px;color:#e0e7ff}
+.coin-label{font-size:10px;background:#ffffff20;padding:7px 10px;border-radius:20px}
+.balance-number{font-size:39px;font-weight:bold;margin:16px 0 5px}
+.balance-bottom{font-size:11px;color:#e0e7ff}
+.section-title{
+  display:flex;justify-content:space-between;align-items:center;
+  margin:23px 2px 13px;
+}
+.section-title h3{font-size:17px}
+.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{
+  background:linear-gradient(145deg,#17334f,#10243b);
+  border:1px solid var(--border);border-radius:18px;
+  padding:17px 14px;text-align:left;color:white;min-height:126px;
+}
+.quick:active{transform:scale(.98)}
+.quick-icon{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;background:#20e59a1b;
+  font-size:22px;margin-bottom:13px;
+}
+.quick strong{font-size:13px;display:block}
+.quick small{font-size:10px;color:var(--muted);display:block;margin-top:6px;line-height:1.5}
+.info-card,.card{
+  background:linear-gradient(145deg,#122a44,#0e2036);
+  border:1px solid var(--border);border-radius:18px;
+  padding:18px;margin-bottom:14px;
+}
+.info-card h3,.card h2{font-size:17px;color:var(--green);margin-bottom:11px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.status{
+  background:#183b4c;color:var(--green);padding:12px;
+  border-radius:11px;margin-top:12px;font-size:12px;
+  overflow-wrap:anywhere;
+}
+input{
+  width:100%;padding:14px;margin:8px 0;
+  background:#071426;border:1px solid var(--border);
+  border-radius:11px;color:white;font-size:14px;outline:none;
+}
+input:focus{border-color:var(--green)}
+.action-btn{
+  width:100%;padding:14px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,var(--green),var(--cyan));
+  color:#071426;font-size:15px;margin-top:12px;
+}
+.secondary{background:#294663;color:white}
+.danger{background:#d94c55;color:white}
+button:disabled{opacity:.5}
+.link{color:var(--green);text-align:center;margin-top:16px;font-size:13px;cursor:pointer}
+.task{
+  padding:17px;border:1px solid var(--border);
+  border-radius:16px;background:#142e49;margin:12px 0;
+}
+.task h3{font-size:15px;margin-bottom:8px}
+.task p{font-size:12px;color:var(--muted);line-height:1.6}
+.offer-link{
+  display:block;text-align:center;text-decoration:none;
+  padding:14px;border-radius:12px;margin-top:14px;
+  background:linear-gradient(100deg,var(--green),var(--cyan));
+  color:#071426;font-size:14px;font-weight:bold;
+}
+.small{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
+.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-around;
+  background:#0b1c30f5;border-top:1px solid var(--border);
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(15px);
+}
+.tabs button{
+  flex:1;background:none;border:0;color:#8da5bd;
+  font-size:11px;padding:7px 2px;line-height:1.7;
+}
+.tabs button.active{color:var(--green)}
+.tabs button b{display:block;font-size:20px;line-height:1.3}
+@media(min-width:600px){
+ body{padding:20px 0}
+ header{border-radius:20px 20px 0 0;max-width:500px;margin:auto}
+ .tabs{max-width:500px;left:50%;transform:translateX(-50%)}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🐝 Earn Buzz</h1>
-  <p>Earn • Complete Tasks • Grow</p>
+ <div class="header-inner">
+  <div class="brand">
+   <div class="logo">🐝</div>
+   <div>
+    <h1>Earn <span>Buzz</span></h1>
+    <p>YOUR REWARD SPACE</p>
+   </div>
+  </div>
+  <div class="header-badge">✦ MEMBER</div>
+ </div>
 </header>
 
 <div class="container">
 
-  <!-- AUTH SECTION -->
-  <section id="authSection">
+<section id="authSection">
+ <div class="card" id="loginBox">
+  <h2>Welcome Back 👋</h2>
+  <p class="muted">আপনার Earn Buzz অ্যাকাউন্টে Login করুন।</p>
+  <input type="email" id="loginEmail" placeholder="Email Address">
+  <input type="password" id="loginPassword" placeholder="Password">
+  <button class="action-btn" id="loginBtn" onclick="loginUser()">Login</button>
+  <p class="link" onclick="showSignup()">নতুন অ্যাকাউন্ট খুলুন</p>
+ </div>
 
-    <div class="card" id="loginBox">
-      <h2>Login</h2>
+ <div class="card hidden" id="signupBox">
+  <h2>Create Account ✨</h2>
+  <p class="muted">Earn Buzz-এ নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+  <input type="text" id="signupName" placeholder="Your Name">
+  <input type="email" id="signupEmail" placeholder="Email Address">
+  <input type="password" id="signupPassword" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  <button class="action-btn" id="signupBtn" onclick="registerUser()">Sign Up</button>
+  <p class="link" onclick="showLogin()">আগে থেকেই অ্যাকাউন্ট আছে? Login করুন</p>
+ </div>
+ <div id="authMessage" class="status hidden"></div>
+</section>
 
-      <input type="email" id="loginEmail"
-        placeholder="Email Address">
+<section id="appSection" class="hidden">
 
-      <input type="password" id="loginPassword"
-        placeholder="Password">
+<!-- HOME -->
+<div id="homePage" class="page active">
 
-      <button id="loginBtn" onclick="loginUser()">
-        Login
-      </button>
+ <div class="hero">
+  <div class="eyebrow">WELCOME TO EARN BUZZ</div>
+  <h2>Hello, Buzz Member! 👋</h2>
+  <p>আপনার Earn Buzz যাত্রা শুরু হোক এখান থেকেই।</p>
+ </div>
 
-      <p class="link" onclick="showSignup()">
-        নতুন অ্যাকাউন্ট খুলুন
-      </p>
-    </div>
+ <div class="balance-card">
+  <div class="balance-top">
+   <span>My Coin Balance</span>
+   <span class="coin-label">✦ BUZZ COINS</span>
+  </div>
+  <div class="balance-number">0 <span style="font-size:16px">Coins</span></div>
+  <div class="balance-bottom">আপনার বর্তমান ডেমো ব্যালেন্স</div>
+ </div>
 
-    <div class="card hidden" id="signupBox">
-      <h2>Create Account</h2>
+ <div class="section-title">
+  <h3>Explore Earn Buzz</h3>
+  <span>Let's explore ✨</span>
+ </div>
 
-      <input type="text" id="signupName"
-        placeholder="Your Name">
+ <div class="grid">
+  <button class="quick" onclick="showPage('tasksPage',document.getElementById('navTasks'))">
+   <div class="quick-icon">📋</div>
+   <strong>Available Tasks</strong>
+   <small>দেখুন কী কী কাজ আছে</small>
+  </button>
 
-      <input type="email" id="signupEmail"
-        placeholder="Email Address">
+  <button class="quick" onclick="showPage('walletPage',document.getElementById('navWallet'))">
+   <div class="quick-icon">💰</div>
+   <strong>My Wallet</strong>
+   <small>আপনার ব্যালেন্স দেখুন</small>
+  </button>
 
-      <input type="password" id="signupPassword"
-        placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+  <button class="quick" onclick="showPage('profilePage',document.getElementById('navProfile'))">
+   <div class="quick-icon">👤</div>
+   <strong>My Profile</strong>
+   <small>অ্যাকাউন্টের তথ্য দেখুন</small>
+  </button>
 
-      <button id="signupBtn" onclick="registerUser()">
-        Sign Up
-      </button>
+  <button class="quick" onclick="showPage('tasksPage',document.getElementById('navTasks'))">
+   <div class="quick-icon">🎯</div>
+   <strong>Explore More</strong>
+   <small>নতুন কার্যক্রম দেখুন</small>
+  </button>
+ </div>
 
-      <p class="link" onclick="showLogin()">
-        আগে থেকেই অ্যাকাউন্ট আছে? Login করুন
-      </p>
-    </div>
+ <div class="section-title"><h3>Account Overview</h3></div>
+ <div class="info-card">
+  <h3>🛡️ Account Status</h3>
+  <p id="homeUserEmail" class="muted"></p>
+  <div class="status">✓ আপনার অ্যাকাউন্ট Connected</div>
+ </div>
 
-    <div id="authMessage" class="status hidden"></div>
-
-  </section>
-
-
-  <!-- APP SECTION -->
-  <section id="appSection" class="hidden">
-
-    <!-- HOME -->
-    <div id="homePage" class="page active">
-
-      <div class="card">
-        <h2>Welcome to Earn Buzz 🐝</h2>
-
-        <p class="muted">
-          স্বাগতম! তোমার অ্যাকাউন্ট সফলভাবে Login হয়েছে।
-        </p>
-
-        <div class="balance">0 Coins</div>
-
-        <p class="muted">
-          বর্তমান ব্যালেন্স: 0 (Demo)
-        </p>
-      </div>
-
-      <!-- ADSTERRA SPONSORED OFFER -->
-      <div class="card">
-        <h2>Sponsored Offer</h2>
-
-        <p class="muted">
-          Visit our sponsored partner.
-          Offer details will open separately.
-          এটি সম্পূর্ণ ঐচ্ছিক।
-        </p>
-
-        <a
-          class="offer-button"
-          href="https://asiafilm.org/4/323f2e58bc50ff67303d38bc4c82d08c"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <button type="button">
-            Visit Sponsored Offer
-          </button>
-        </a>
-
-        <p class="small">
-          Sponsored link by Adsterra.
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>Account Status</h2>
-
-        <p id="homeUserEmail" class="muted"></p>
-
-        <div id="accountStatus" class="status">
-          Account connected
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Notice</h2>
-
-        <p class="muted">
-          Earn Buzz-এর Coins ও Withdrawal সুবিধা এখনো চালু হয়নি।
-        </p>
-      </div>
-
-    </div>
-
-
-    <!-- TASKS -->
-    <div id="tasksPage" class="page">
-
-      <div class="card">
-        <h2>Available Tasks</h2>
-
-        <div class="task">
-          <h3>Daily Task</h3>
-          <p class="muted">
-            Daily task system coming soon.
-          </p>
-          <button disabled>Coming Soon</button>
-        </div>
-
-        <div class="task">
-          <h3>Watch Ads</h3>
-          <p class="muted">
-            Rewarded ads system এখনো সংযুক্ত করা হয়নি।
-          </p>
-          <button disabled>Coming Soon</button>
-        </div>
-
-        <div class="task">
-          <h3>Referral Task</h3>
-          <p class="muted">
-            Referral system coming soon.
-          </p>
-          <button disabled>Coming Soon</button>
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- WALLET -->
-    <div id="walletPage" class="page">
-
-      <div class="card">
-        <h2>My Wallet</h2>
-
-        <div class="balance">0 Coins</div>
-
-        <p class="muted">
-          Wallet balance: Demo only
-        </p>
-
-        <button disabled>
-          Withdraw
-        </button>
-
-        <p class="small">
-          Withdrawal system এখনো চালু হয়নি।
-        </p>
-      </div>
-
-    </div>
-
-
-    <!-- PROFILE -->
-    <div id="profilePage" class="page">
-
-      <div class="card">
-        <h2>My Profile</h2>
-
-        <p class="muted">Name:</p>
-        <p id="profileName">Loading...</p>
-
-        <br>
-
-        <p class="muted">Email:</p>
-        <p id="profileEmail">Loading...</p>
-
-        <br>
-
-        <p class="muted">User ID:</p>
-        <p id="profileUid" style="overflow-wrap:anywhere;">
-          Loading...
-        </p>
-
-        <button class="danger" onclick="logoutUser()">
-          Logout
-        </button>
-      </div>
-
-    </div>
-
-  </section>
-
+ <div class="info-card">
+  <h3>📢 Important Notice</h3>
+  <p class="muted">Coins, বাস্তব আয় এবং Withdrawal সুবিধা এখনো চালু হয়নি।</p>
+ </div>
 </div>
 
+<!-- TASKS -->
+<div id="tasksPage" class="page">
+ <div class="section-title"><h3>📋 Available Tasks</h3></div>
 
-<!-- BOTTOM NAVIGATION -->
+ <div class="task">
+  <h3>🎁 Daily Task</h3>
+  <p>Daily task system এখনো চালু হয়নি।</p>
+  <button class="action-btn" disabled>Coming Soon</button>
+ </div>
+
+ <div class="task">
+  <h3>📺 Watch Ads</h3>
+  <p>Rewarded ads system এখনো সংযুক্ত করা হয়নি।</p>
+  <button class="action-btn" disabled>Coming Soon</button>
+ </div>
+
+ <div class="task">
+  <h3>🌟 Sponsored Offer</h3>
+  <p>এটি একটি বাইরের বিজ্ঞাপন লিংক। লিংকে গেলে বিজ্ঞাপনদাতার ওয়েবসাইট খুলবে। ক্লিকের জন্য কোনো কয়েন বা টাকা দেওয়া হচ্ছে না।</p>
+  <a class="offer-link"
+   href="https://asiafilm.org/4/323f2e58bc50ff67303d38bc4c82d08c"
+   target="_blank" rel="noopener noreferrer">
+   Visit Sponsored Offer ↗
+  </a>
+  <p class="small">Sponsored link by Adsterra. অফারটি সম্পূর্ণ ঐচ্ছিক।</p>
+ </div>
+</div>
+
+<!-- WALLET -->
+<div id="walletPage" class="page">
+ <div class="section-title"><h3>💰 My Wallet</h3></div>
+ <div class="info-card">
+  <h3>Current Balance</h3>
+  <div class="balance-number">0 <span style="font-size:16px">Coins</span></div>
+  <p class="muted">এটি বর্তমানে ডেমো ব্যালেন্স।</p>
+  <button class="action-btn" disabled>Withdraw</button>
+  <p class="small">Withdrawal সুবিধা এখনো চালু হয়নি।</p>
+ </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profilePage" class="page">
+ <div class="section-title"><h3>👤 My Profile</h3></div>
+ <div class="info-card">
+  <h3>Account Information</h3>
+  <p class="muted">Name</p>
+  <p id="profileName" style="margin:6px 0 16px">Loading...</p>
+  <p class="muted">Email</p>
+  <p id="profileEmail" style="margin:6px 0 16px;overflow-wrap:anywhere">Loading...</p>
+  <p class="muted">User ID</p>
+  <p id="profileUid" style="margin-top:6px;overflow-wrap:anywhere;font-size:12px">Loading...</p>
+  <button class="action-btn danger" onclick="logoutUser()">Logout</button>
+ </div>
+</div>
+
+</section>
+</div>
+
 <nav class="tabs hidden" id="bottomNav">
-
-  <button class="active"
-    onclick="showPage('homePage', this)">
-    🏠<br>Home
-  </button>
-
-  <button onclick="showPage('tasksPage', this)">
-    📋<br>Tasks
-  </button>
-
-  <button onclick="showPage('walletPage', this)">
-    💰<br>Wallet
-  </button>
-
-  <button onclick="showPage('profilePage', this)">
-    👤<br>Profile
-  </button>
-
+ <button id="navHome" class="active" onclick="showPage('homePage',this)"><b>⌂</b>Home</button>
+ <button id="navTasks" onclick="showPage('tasksPage',this)"><b>▤</b>Tasks</button>
+ <button id="navWallet" onclick="showPage('walletPage',this)"><b>◈</b>Wallet</button>
+ <button id="navProfile" onclick="showPage('profilePage',this)"><b>♙</b>Profile</button>
 </nav>
 
-
-<!-- FIREBASE -->
 <script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 
-  import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import {
+ getFirestore,doc,setDoc,getDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+const firebaseConfig={
+ apiKey:"AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
+ authDomain:"earnhub-523eb.firebaseapp.com",
+ databaseURL:"https://earnhub-523eb-default-rtdb.firebaseio.com",
+ projectId:"earnhub-523eb",
+ storageBucket:"earnhub-523eb.firebasestorage.app",
+ messagingSenderId:"177916654355",
+ appId:"1:177916654355:web:a23931a3abfaa0ef93a0e6",
+ measurementId:"G-2EKN0K259F"
+};
 
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
-    authDomain: "earnhub-523eb.firebaseapp.com",
-    databaseURL: "https://earnhub-523eb-default-rtdb.firebaseio.com",
-    projectId: "earnhub-523eb",
-    storageBucket: "earnhub-523eb.firebasestorage.app",
-    messagingSenderId: "177916654355",
-    appId: "1:177916654355:web:a23931a3abfaa0ef93a0e6",
-    measurementId: "G-2EKN0K259F"
-  };
+function message(text){
+ const box=document.getElementById("authMessage");
+ box.textContent=text;
+ box.classList.remove("hidden");
+}
 
+window.showLogin=function(){
+ document.getElementById("loginBox").classList.remove("hidden");
+ document.getElementById("signupBox").classList.add("hidden");
+ document.getElementById("authMessage").classList.add("hidden");
+};
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
+window.showSignup=function(){
+ document.getElementById("signupBox").classList.remove("hidden");
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("authMessage").classList.add("hidden");
+};
 
+window.registerUser=async function(){
+ const name=document.getElementById("signupName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
 
-  function message(text) {
-    const box = document.getElementById("authMessage");
-    box.textContent = text;
-    box.classList.remove("hidden");
+ if(!name||!email||!password){message("সবগুলো ঘর পূরণ করুন।");return;}
+ if(password.length<6){message("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");return;}
+
+ const btn=document.getElementById("signupBtn");
+ btn.disabled=true;btn.textContent="Creating account...";
+
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name,email,createdAt:serverTimestamp()
+  });
+  message("Account successfully created!");
+ }catch(error){
+  message("Error: "+error.message);
+ }finally{
+  btn.disabled=false;btn.textContent="Sign Up";
+ }
+};
+
+window.loginUser=async function(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email||!password){message("Email এবং Password দিন।");return;}
+
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;btn.textContent="Logging in...";
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message("Login successful!");
+ }catch(error){
+  message("Error: "+error.message);
+ }finally{
+  btn.disabled=false;btn.textContent="Login";
+ }
+};
+
+window.logoutUser=async function(){
+ try{
+  await signOut(auth);
+  message("You have logged out.");
+ }catch(error){alert(error.message);}
+};
+
+window.showPage=function(pageId,button){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ document.getElementById(pageId).classList.add("active");
+
+ document.querySelectorAll(".tabs button").forEach(btn=>btn.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+onAuthStateChanged(auth,async(user)=>{
+ const authSection=document.getElementById("authSection");
+ const appSection=document.getElementById("appSection");
+ const bottomNav=document.getElementById("bottomNav");
+
+ if(user){
+  authSection.classList.add("hidden");
+  appSection.classList.remove("hidden");
+  bottomNav.classList.remove("hidden");
+
+  document.getElementById("homeUserEmail").textContent=user.email||"";
+  document.getElementById("profileEmail").textContent=user.email||"";
+  document.getElementById("profileUid").textContent=user.uid;
+
+  try{
+   const userRef=doc(db,"users",user.uid);
+   const snap=await getDoc(userRef);
+
+   if(snap.exists()){
+    document.getElementById("profileName").textContent=
+     snap.data().name||"Not provided";
+   }else{
+    document.getElementById("profileName").textContent="Not provided";
+   }
+
+   await setDoc(userRef,{email:user.email||""},{merge:true});
+  }catch(error){
+   console.error("Profile error:",error);
+   document.getElementById("profileName").textContent="Not available";
   }
 
-
-  window.showLogin = function() {
-    document.getElementById("loginBox").classList.remove("hidden");
-    document.getElementById("signupBox").classList.add("hidden");
-    document.getElementById("authMessage").classList.add("hidden");
-  };
-
-
-  window.showSignup = function() {
-    document.getElementById("signupBox").classList.remove("hidden");
-    document.getElementById("loginBox").classList.add("hidden");
-    document.getElementById("authMessage").classList.add("hidden");
-  };
-
-
-  window.registerUser = async function() {
-
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-
-    if (!name || !email || !password) {
-      message("সবগুলো ঘর পূরণ করুন।");
-      return;
-    }
-
-    if (password.length < 6) {
-      message("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
-      return;
-    }
-
-    const btn = document.getElementById("signupBtn");
-    btn.disabled = true;
-    btn.textContent = "Creating account...";
-
-    try {
-
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      await setDoc(doc(db, "users", result.user.uid), {
-        name: name,
-        email: email,
-        createdAt: serverTimestamp()
-      });
-
-      message("Account successfully created!");
-
-    } catch (error) {
-
-      message("Error: " + error.message);
-
-    } finally {
-
-      btn.disabled = false;
-      btn.textContent = "Sign Up";
-
-    }
-
-  };
-
-
-  window.loginUser = async function() {
-
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    if (!email || !password) {
-      message("Email এবং Password দিন।");
-      return;
-    }
-
-    const btn = document.getElementById("loginBtn");
-    btn.disabled = true;
-    btn.textContent = "Logging in...";
-
-    try {
-
-      await signInWithEmailAndPassword(auth, email, password);
-      message("Login successful!");
-
-    } catch (error) {
-
-      message("Error: " + error.message);
-
-    } finally {
-
-      btn.disabled = false;
-      btn.textContent = "Login";
-
-    }
-
-  };
-
-
-  window.logoutUser = async function() {
-
-    try {
-
-      await signOut(auth);
-      message("You have logged out.");
-
-    } catch (error) {
-
-      alert(error.message);
-
-    }
-
-  };
-
-
-  window.showPage = function(pageId, button) {
-
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-
-    document.querySelectorAll(".tabs button").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-  };
-
-
-  onAuthStateChanged(auth, async (user) => {
-
-    const authSection = document.getElementById("authSection");
-    const appSection = document.getElementById("appSection");
-    const bottomNav = document.getElementById("bottomNav");
-
-    if (user) {
-
-      authSection.classList.add("hidden");
-      appSection.classList.remove("hidden");
-      bottomNav.classList.remove("hidden");
-
-      document.getElementById("homeUserEmail").textContent =
-        user.email || "";
-
-      document.getElementById("profileEmail").textContent =
-        user.email || "";
-
-      document.getElementById("profileUid").textContent =
-        user.uid;
-
-      try {
-
-        const userRef = doc(db, "users", user.uid);
-
-        await setDoc(userRef, {
-          email: user.email || ""
-        }, { merge: true });
-
-      } catch (error) {
-
-        console.error("Profile update error:", error);
-
-      }
-
-    } else {
-
-      authSection.classList.remove("hidden");
-      appSection.classList.add("hidden");
-      bottomNav.classList.add("hidden");
-
-    }
-
-  });
-
+ }else{
+  authSection.classList.remove("hidden");
+  appSection.classList.add("hidden");
+  bottomNav.classList.add("hidden");
+ }
+});
 </script>
 
 </body>
