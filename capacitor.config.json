@@ -1,0 +1,6 @@
+{
+  "appId": "com.earnbuzz.app",
+  "appName": "Earn Buzz",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
