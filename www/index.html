@@ -569,6 +569,20 @@ function showPage(page, button) {
 updateUI();
 
 </script>
+const firebaseConfig = {
+    apiKey: "AIzaSyAJQ4_70LwAnIV8ueK3X7pV5DBbP89m0wc",
+    authDomain: "earnhub-523eb.firebaseapp.com",
+    databaseURL: "https://earnhub-523eb-default-rtdb.firebaseio.com",
+    projectId: "earnhub-523eb",
+    storageBucket: "earnhub-523eb.firebasestorage.app",
+    messagingSenderId: "177916654355",
+    appId: "1:177916654355:web:a23931a3abfaa0ef93a0e6",
+    measurementId: "G-2EKN0K259F"
+  };
 
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
   </html>
